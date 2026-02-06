@@ -1,9 +1,5 @@
 <script setup>
 import { computed } from 'vue'
-import BaseButton from '@/components/base/BaseButton.vue'
-import BaseIcon from '@/components/base/BaseIcon.vue'
-import BaseImageCard from '@/components/base/BaseImageCard.vue'
-import BaseRating from '@/components/base/BaseRating.vue'
 import CafeImage from '@/components/CafeImage.vue'
 
 const props = defineProps({
@@ -54,49 +50,61 @@ const priceSymbol = computed(() => {
 </script>
 
 <template>
-  <BaseImageCard>
-    <template v-slot:image>
-      <CafeImage />
-    </template>
-    <template v-slot:title>
-      {{ name }}
-    </template>
-    <template v-slot:subtitle v-if="favorite">
-      <BaseIcon
-        color="error"
-        icon="mdi-fire-circle"
-        size="small"
-        class="mr-1"
-      />
-      <span class="mr-1">Favorite</span>
-    </template>
-    <template v-slot:rating>
-      <BaseRating
-        :model-value="rating"
-        color="amber"
-        density="compact"
-        half-increments
-        readonly
-        size="small"
-      />
-      <div class="text-grey ms-2">{{ rating }}</div>
-    </template>
-    <template v-slot:description>
-      <p>{{ description }}</p>
-    </template>
-    <template v-slot:price>
-      {{ priceSymbol }}
-    </template>
-    <template v-slot:actions>
-      <BaseButton color="primary" disabled>
-        <BaseIcon icon="mdi-pencil" class="mr-1" /> Edit
-      </BaseButton>
-      <BaseButton color="error" text disabled>
-        <BaseIcon icon="mdi-trash-can-outline" class="mr-1" />
-        Delete
-      </BaseButton>
-    </template>
-  </BaseImageCard>
+  <v-card dark class="mb-4">
+    <v-row>
+      <v-col cols="3">
+        <v-container>
+          <CafeImage />
+        </v-container>
+      </v-col>
+      <v-col>
+        <v-card-item>
+          <v-card-title>
+            {{ name }}
+          </v-card-title>
+
+          <v-card-subtitle v-if="favorite">
+            <v-icon
+              color="error"
+              icon="mdi-fire-circle"
+              size="small"
+              class="mr-1"
+            />
+            <span class="mr-1">Favorite</span>
+          </v-card-subtitle>
+        </v-card-item>
+
+        <v-card-text>
+          <v-row align="center" class="mx-0">
+            <v-rating
+              :model-value="rating"
+              color="amber"
+              density="compact"
+              half-increments
+              readonly
+              size="small"
+            />
+            <div class="text-grey ms-2">{{ rating }}</div>
+          </v-row>
+
+          <div class="my-4 text-subtitle-1">
+            {{ priceSymbol }}
+          </div>
+
+          <p>{{ description }}</p>
+        </v-card-text>
+        <v-card-actions>
+          <v-btn color="primary" disabled>
+            <v-icon icon="mdi-pencil" class="mr-1" /> Edit
+          </v-btn>
+          <v-btn color="error" text disabled>
+            <v-icon icon="mdi-trash-can-outline" class="mr-1" />
+            Delete
+          </v-btn>
+        </v-card-actions>
+      </v-col>
+    </v-row>
+  </v-card>
 </template>
 
 <style></style>

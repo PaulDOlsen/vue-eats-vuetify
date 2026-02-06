@@ -2,10 +2,6 @@
 import { ref, computed } from 'vue'
 import SidebarLayout from '@/layouts/SidebarLayout.vue'
 import CafeCard from '@/components/CafeCard.vue'
-import BaseCheckbox from '@/components/base/BaseCheckbox.vue'
-import BaseContainer from '@/components/base/BaseContainer.vue'
-import BaseForm from '@/components/base/BaseForm.vue'
-import BaseInput from '@/components/base/BaseInput.vue'
 
 const cafeCollection = ref([
   {
@@ -64,17 +60,17 @@ const filteredCafes = computed(() => {
 <template>
   <SidebarLayout>
     <template v-slot:sidebar>
-      <BaseContainer>
+      <v-container>
         <h2 class="mb-4">Filter</h2>
-        <BaseForm>
-          <BaseInput v-model="filterParams.text" label="Name" />
-          <BaseCheckbox v-model="filterParams.favorite" label="Favorited" />
-        </BaseForm>
-      </BaseContainer>
+        <v-form>
+          <v-text-field v-model="filterParams.text" label="Name" />
+          <v-checkbox v-model="filterParams.favorite" label="Favorited" />
+        </v-form>
+      </v-container>
     </template>
 
     <template v-slot:main>
-      <BaseContainer>
+      <v-container>
         <h2 class="mb-4">Content</h2>
         <CafeCard
           v-for="cafe in filteredCafes"
@@ -82,7 +78,7 @@ const filteredCafes = computed(() => {
           :docId="cafe.id"
           :key="cafe.id"
         />
-      </BaseContainer>
+      </v-container>
     </template>
   </SidebarLayout>
 </template>
